@@ -45,11 +45,20 @@
   }
 }
 
-/* Repeating diagonal-line texture used by amenity/site-plan placeholder boxes. */
+/* Repeating diagonal-line texture used by the floor-plate unit boxes. */
 .hatch-pattern {
   background-image: repeating-linear-gradient(
     135deg,
     rgba(196, 160, 106, 0.09) 0 2px,
     rgba(196, 160, 106, 0) 2px 10px
   );
+}
+
+/* Brochure "Download as PDF" uses the browser's print dialog; keep the dark
+   palette on paper instead of letting the browser strip backgrounds. */
+@media print {
+  html, body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }
