@@ -1,11 +1,14 @@
+import Link from "next/link";
+import { ADDRESS } from "@/lib/site";
+
 const FOOTER_INFO = [
   { label: "Starting at", value: "$3.6M" },
   {
     label: "Address",
-    value: "1 Harbour Quarter",
-    sub: "Northgate · Fictional city",
+    value: ADDRESS.line,
+    sub: ADDRESS.area,
   },
-  { label: "Enquiries", value: "hello@altus.example" },
+  { label: "Enquiries", value: "Send an enquiry", href: "/book-a-visit", sub: "Reply within one working day" },
 ];
 
 export default function VisitSection() {
@@ -37,18 +40,18 @@ export default function VisitSection() {
         </p>
 
         <div data-reveal className="flex flex-wrap items-center gap-[26px]">
-          <a
-            href="#visit"
+          <Link
+            href="/book-a-visit"
             className="rounded-[1px] bg-[#C4A06A] px-[34px] py-[17px] font-mono text-[10px] tracking-[0.22em] whitespace-nowrap text-[#0a0e14] uppercase transition-colors hover:bg-[#F5F1E8]"
           >
             Book a Site Visit
-          </a>
-          <a
-            href="#visit"
+          </Link>
+          <Link
+            href="/brochure"
             className="border-b border-[#7A1F2B]/90 py-[17px] font-mono text-[10px] tracking-[0.22em] whitespace-nowrap text-[#F5F1E8] uppercase transition-colors hover:border-[#C4A06A]"
           >
             Download Brochure
-          </a>
+          </Link>
         </div>
 
         <div data-reveal className="mt-[clamp(48px,8vh,88px)] flex flex-wrap gap-[clamp(24px,4vw,56px)] border-t border-[#C4A06A]/[0.16] pt-[26px]">
@@ -57,7 +60,13 @@ export default function VisitSection() {
               <div className="mb-2 font-mono text-[8.5px] tracking-[0.22em] text-[#F5F1E8]/38 uppercase">
                 {f.label}
               </div>
-              <div className="font-display text-2xl text-[#F5F1E8]">{f.value}</div>
+              {f.href ? (
+                <Link href={f.href} className="font-display text-2xl text-[#F5F1E8] underline decoration-[#C4A06A]/50 underline-offset-[6px] hover:text-[#C4A06A]">
+                  {f.value} →
+                </Link>
+              ) : (
+                <div className="font-display text-2xl text-[#F5F1E8]">{f.value}</div>
+              )}
               {f.sub && (
                 <div className="mt-[6px] font-mono text-[9px] tracking-[0.14em] text-[#F5F1E8]/42">
                   {f.sub}

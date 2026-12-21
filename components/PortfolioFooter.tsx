@@ -1,6 +1,7 @@
+import { AUTHOR } from "@/lib/site";
+
 // Credit line for the portfolio version of this site. ALTUS is a fictional
 // brand, so the footer says so plainly and credits who built it.
-const AUTHOR = "Jay Vishnu";
 
 const STACK = ["Next.js", "React Three Fiber", "Three.js", "GSAP", "Lenis", "Tailwind CSS"];
 
@@ -10,7 +11,7 @@ export default function PortfolioFooter() {
       <div data-reveal className="grid grid-cols-1 gap-8 md:grid-cols-[1.1fr_1.4fr_auto] md:items-end">
         <div>
           <div className="mb-3 font-mono text-[10px] tracking-[0.26em] text-[#F5F1E8]/55 uppercase">
-            A portfolio concept by
+            Designed by
           </div>
           <div className="font-display text-[clamp(30px,3.4vw,42px)] leading-none text-[#F5F1E8]">
             {AUTHOR}

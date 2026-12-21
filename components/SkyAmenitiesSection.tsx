@@ -1,28 +1,9 @@
+import Link from "next/link";
 import { LoungeArt, ObservatoryArt, PoolArt } from "./Illustrations";
+import { AMENITIES } from "@/lib/amenities";
 
-const CARDS = [
-  {
-    level: "L61",
-    alt: "214 m",
-    Art: ObservatoryArt,
-    title: "Observatory Deck",
-    body: "A glazed perimeter walk at the crown, oriented to the city skyline and the harbour light-line.",
-  },
-  {
-    level: "L60",
-    alt: "210 m",
-    Art: PoolArt,
-    title: "Infinity Pool",
-    body: "Temperature-held water carried to the tower edge, with the lap lane running the long face of the plate.",
-  },
-  {
-    level: "L58 — 59",
-    alt: "203 m",
-    Art: LoungeArt,
-    title: "Sky Lounge",
-    body: "Double-height private dining and a bar level, bookable by residents for the evening.",
-  },
-];
+const ART = { observatory: ObservatoryArt, pool: PoolArt, lounge: LoungeArt };
+const CARDS = AMENITIES.map((a) => ({ ...a, Art: ART[a.art] }));
 
 export default function SkyAmenitiesSection() {
   return (
@@ -57,9 +38,10 @@ export default function SkyAmenitiesSection() {
 
       <div className="relative grid grid-cols-1 gap-[14px] sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(268px,1fr))]">
         {CARDS.map((c) => (
-          <div data-reveal
+          <Link data-reveal
             key={c.title}
-            className="flex flex-col gap-[18px] border border-[#C4A06A]/[0.18] bg-[#0a0e14]/55 px-6 pt-[26px] pb-6 backdrop-blur-md transition-colors hover:bg-[#0a0e14]/70"
+            href={`/amenities/${c.slug}`}
+            className="group flex flex-col gap-[18px] border border-[#C4A06A]/[0.18] bg-[#0a0e14]/55 px-6 pt-[26px] pb-6 backdrop-blur-md transition-colors hover:border-[#C4A06A]/50 hover:bg-[#0a0e14]/70"
           >
             <div className="flex items-baseline justify-between">
               <span className="font-mono text-[9px] tracking-[0.2em] text-[#C4A06A]/85">
@@ -79,8 +61,12 @@ export default function SkyAmenitiesSection() {
               <p className="m-0 text-[13.5px] leading-[1.62] font-light text-[#F5F1E8]/58">
                 {c.body}
               </p>
+              <span className="mt-5 inline-flex items-center gap-2 font-mono text-[9px] tracking-[0.22em] text-[#C4A06A] uppercase">
+                Explore
+                <span className="transition-transform group-hover:translate-x-1">→</span>
+              </span>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </section>
